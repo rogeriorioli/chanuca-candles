@@ -24,6 +24,8 @@ React 19 + Tailwind 3 + framer-motion. Arrastar Shamash para acender; modal de b
 ## Brand Commitments
 Nome "Chanucá Sameach". O crédito da convertesites.com.br foi removido do rodapé a pedido do usuário.
 
+Rito sefaradita (preferência do usuário, bnei anusim): texto das bênçãos em nusach sefaradita ("נר של חנוכה"), pronúncia sefaradita, voz masculina no áudio.
+
 ## Evidence on Hand
 Bênçãos em hebraico/transliteração/português em PrayerModal.jsx. Imagem de fundo antiga (public/Gemini_Generated_Image_...jpg) — tratada como anti-referência.
 

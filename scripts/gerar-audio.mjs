@@ -53,7 +53,7 @@ const synth = async (model, speechConfig, text) => {
     method: 'POST',
     headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: `Read slowly and solemnly, in Hebrew, as a blessing: ${text}` }] }],
+      contents: [{ role: 'user', parts: [{ text: `Read slowly and solemnly, as a blessing, in Hebrew with Sephardic pronunciation (tav without dagesh pronounced as T, not S; kamatz as A; Ashkenazi vowel shifts avoided): ${text}` }] }],
       generationConfig: { responseModalities: ['AUDIO'], speechConfig },
     }),
   });
