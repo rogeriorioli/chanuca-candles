@@ -7,34 +7,45 @@ export default {
   theme: {
     extend: {
       colors: {
-        gold: {
-          100: '#FFF9C4',
-          200: '#FFF59D',
-          300: '#FFF176',
-          400: '#FFEE58',
-          500: '#FFEB3B',
-          600: '#FDD835',
-          700: '#FBC02D',
-          800: '#F9A825',
-          900: '#F57F17',
+        // Papel recortado: camadas de azul-noite, uma folha clara para a hanukiá.
+        night: '#0d1230',
+        arch: {
+          1: '#141c52',
+          2: '#1b2a74',
+          3: '#26409a',
+          4: '#3157bd',
         },
+        paper: {
+          DEFAULT: '#e6edf9',
+          dim: '#a9b9e0',
+        },
+        ink: '#0d1230',
         flame: {
-          inner: '#FFF',
-          middle: '#FFD700',
-          outer: '#FF4500',
-        }
+          outer: '#ff7a1a',
+          middle: '#ffb52e',
+          inner: '#fff0b8',
+        },
       },
-      animation: {
-        'flicker': 'flicker 3s infinite alternate',
+      fontFamily: {
+        display: ['"Frank Ruhl Libre"', 'serif'],
+        sans: ['Assistant', 'system-ui', 'sans-serif'],
       },
       keyframes: {
         flicker: {
-          '0%, 100%': { transform: 'scale(1) skewX(0deg)', opacity: 1 },
-          '25%': { transform: 'scale(1.05) skewX(1deg)', opacity: 0.9 },
-          '50%': { transform: 'scale(0.95) skewX(-1deg)', opacity: 0.8 },
-          '75%': { transform: 'scale(1.02) skewX(2deg)', opacity: 0.95 },
-        }
-      }
+          '0%, 100%': { transform: 'scaleY(1) rotate(0deg)' },
+          '30%': { transform: 'scaleY(1.07) rotate(-1.5deg)' },
+          '60%': { transform: 'scaleY(0.94) rotate(1deg)' },
+          '80%': { transform: 'scaleY(1.04) rotate(-0.5deg)' },
+        },
+        kindle: {
+          '0%': { transform: 'scale(0.2)', opacity: 0 },
+          '100%': { transform: 'scale(1)', opacity: 1 },
+        },
+      },
+      animation: {
+        flicker: 'flicker 2.6s ease-in-out infinite',
+        kindle: 'kindle 700ms cubic-bezier(0.16, 1, 0.3, 1) both',
+      },
     },
   },
   plugins: [],

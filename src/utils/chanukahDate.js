@@ -1,40 +1,33 @@
+// Chanucá 2026 (25 de Kislev de 5787).
+// A primeira vela é acesa ao anoitecer de sexta, 4 de dezembro de 2026,
+// e a festa termina ao anoitecer de sábado, 12 de dezembro.
+// Mês 11 = dezembro (Date usa meses base 0).
+const FIRST_NIGHT = new Date(2026, 11, 4);
+const LAST_DAY = new Date(2026, 11, 12);
+const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+const startOfDay = (date) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate());
+
+// Diferença em dias de calendário (imune a horário de verão).
+const calendarDiff = (from, to) =>
+  Math.round((startOfDay(to) - startOfDay(from)) / MS_PER_DAY);
+
+// 0 = ainda não começou; 1..8 = noite correspondente; 8 depois do fim (mostra a hanukiá completa).
 export const getChanukahDay = (date = new Date()) => {
-  // Chanukah 2025 dates
-  // Dec 14, 2025 is the first night (Day 1)
-  const start = new Date('2025-12-14T00:00:00');
-  const end = new Date('2025-12-22T23:59:59');
-  
-  if (date < start) return 0; // Not yet
-  if (date > end) return 8; // Ended (or show full)
-
-  const diffTime = Math.abs(date - start);
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
-  
-  // If it's exactly start date, it's day 1.
-  // diffDays will be 1 if within 24h?
-  // Let's use simple day diff.
-  
-  // For demo purposes, let's just return a mock or calculate simply.
-  // We can also just return 8 to show full functionality by default if outside range.
-  return Math.min(Math.max(diffDays, 1), 8);
+  if (startOfDay(date) < FIRST_NIGHT) return 0;
+  if (startOfDay(date) > LAST_DAY) return 8;
+  return Math.min(calendarDiff(FIRST_NIGHT, date) + 1, 8);
 };
 
-export const getDaysUntilChanukah = (date = new Date()) => {
-  const start = new Date('2025-12-14T00:00:00');
-  if (date >= start) return 0;
-  
-  const diffTime = Math.abs(start - date);
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  return diffDays;
-};
+export const getDaysUntilChanukah = (date = new Date()) =>
+  Math.max(calendarDiff(date, FIRST_NIGHT), 0);
 
-export const CHANUKAH_DAYS = [
-  { day: 1, date: '14 Dez 2025' },
-  { day: 2, date: '15 Dez 2025' },
-  { day: 3, date: '16 Dez 2025' },
-  { day: 4, date: '17 Dez 2025' },
-  { day: 5, date: '18 Dez 2025' },
-  { day: 6, date: '19 Dez 2025' },
-  { day: 7, date: '20 Dez 2025' },
-  { day: 8, date: '21 Dez 2025' },
-];
+const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+
+export const CHANUKAH_DAYS = Array.from({ length: 8 }, (_, i) => {
+  const d = new Date(FIRST_NIGHT.getFullYear(), FIRST_NIGHT.getMonth(), FIRST_NIGHT.getDate() + i);
+  return { day: i + 1, date: `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}` };
+});
+
+export const hasChanukahEnded = (date = new Date()) => startOfDay(date) > LAST_DAY;

@@ -2,8 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+}
+
 body {
-  @apply bg-slate-950 text-slate-50;
+  @apply bg-night text-paper font-sans;
   margin: 0;
-  font-family: 'Inter', sans-serif;
+}
+
+::selection {
+  background: #ffb52e;
+  color: #0d1230;
+}
+
+:focus-visible {
+  outline: 2px solid #ffb52e;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3157bd transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flicker,
+  .animate-kindle {
+    animation: none;
+  }
 }

@@ -1,34 +1,20 @@
 import React, { forwardRef } from 'react';
-import { motion } from 'framer-motion';
+import Flame from './Flame';
 
-const Candle = forwardRef(({ lit, color = 'bg-blue-400', height = 'h-32', disabled = false }, ref) => {
-  return (
-    <div className="relative flex flex-col items-center justify-end" ref={ref}>
-      {/* Flame */}
-      <div className={`absolute -top-6 w-4 h-6 transition-opacity duration-1000 ${lit ? 'opacity-100' : 'opacity-0'}`}>
-        {lit && (
-          <div className="relative w-full h-full">
-            <div className="absolute inset-0 bg-flame-outer rounded-full blur-[2px] animate-pulse" />
-            <div className="absolute inset-1 bg-flame-middle rounded-full blur-[1px] animate-bounce" />
-            <div className="absolute inset-2 bg-flame-inner rounded-full blur-[1px]" />
-          </div>
-        )}
-      </div>
-
-      {/* Wick */}
-      <div className="w-1 h-2 bg-gray-800 mb-0" />
-
-      {/* Candle Body */}
-      <div
-        className={`w-6 ${height} ${disabled ? 'bg-gray-600 opacity-50' : color} rounded-sm shadow-lg relative overflow-hidden`}
-      >
-        {/* Wax texture/gradient */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/10 to-transparent pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent pointer-events-none" />
-      </div>
+const Candle = forwardRef(({ lit, disabled = false, height = 'h-28 md:h-36' }, ref) => (
+  <div className="relative flex flex-col items-center justify-end w-full" ref={ref}>
+    <div className="absolute bottom-full mb-0.5 w-[70%] max-w-[1.75rem] pointer-events-none">
+      {lit && <Flame className="w-full animate-kindle origin-bottom" />}
     </div>
-  );
-});
+    <div className="w-0.5 h-2 bg-ink" />
+    <div
+      className={`w-[70%] max-w-[1.75rem] ${height} rounded-t-[2px] transition-colors duration-500 ${
+        lit ? 'bg-paper' : disabled ? 'bg-arch-3' : 'bg-arch-4'
+      }`}
+      style={{ boxShadow: '0 6px 10px -4px rgba(5, 8, 30, 0.55)' }}
+    />
+  </div>
+));
 
 Candle.displayName = 'Candle';
 

@@ -1,48 +1,41 @@
-import React, { useRef, useEffect } from 'react';
+import React from 'react';
 import { motion, useAnimation } from 'framer-motion';
+import Flame from './Flame';
 
-const Shamash = ({ onDrag, onDragEnd, isLit = true }) => {
+const Shamash = ({ onDrag, onActivate, isLit = true }) => {
   const controls = useAnimation();
-  const ref = useRef(null);
 
   return (
     <motion.div
-      ref={ref}
-      drag={isLit} // Only draggable if lit? Or always draggable but only lights if lit? User said "so fica acesso" (only stays lit). Usually you can't light candles if Shamash is off. Let's disable drag if not lit too, makes sense.
+      drag={isLit}
       dragConstraints={{ left: -300, right: 300, top: -300, bottom: 300 }}
       dragElastic={0.1}
       dragMomentum={false}
-      whileDrag={{ scale: 1.1, cursor: 'grabbing', zIndex: 50 }}
+      whileDrag={{ scale: 1.08, zIndex: 50 }}
       onDrag={(event, info) => onDrag && onDrag(info)}
-      onDragEnd={(event, info) => {
-        controls.start({ x: 0, y: 0 });
-        if (onDragEnd) onDragEnd(info);
-      }}
+      onDragEnd={() => controls.start({ x: 0, y: 0 })}
       animate={controls}
-      className={`relative flex flex-col items-center ${isLit ? 'cursor-grab' : 'cursor-default'} touch-none`}
+      role="button"
+      tabIndex={isLit ? 0 : -1}
+      aria-disabled={!isLit}
+      aria-label="Shamash: arraste até uma vela para acendê-la, ou pressione Enter para acender a próxima"
+      onKeyDown={(e) => {
+        if (isLit && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          onActivate && onActivate();
+        }
+      }}
+      className={`relative flex flex-col items-center touch-none ${isLit ? 'cursor-grab active:cursor-grabbing' : ''}`}
       style={{ zIndex: 20 }}
     >
-      {/* Flame */}
-      <div className={`absolute -top-6 w-5 h-7 transition-opacity duration-1000 ${isLit ? 'opacity-100' : 'opacity-0'}`}>
-        {isLit && (
-          <div className="relative w-full h-full">
-            <div className="absolute inset-0 bg-flame-outer rounded-full blur-[2px] animate-pulse" />
-            <div className="absolute inset-1 bg-flame-middle rounded-full blur-[1px] animate-bounce" />
-            <div className="absolute inset-2 bg-flame-inner rounded-full blur-[1px]" />
-          </div>
-        )}
+      <div className="absolute bottom-full mb-0.5 w-7">
+        {isLit && <Flame className="w-full" />}
       </div>
-
-      {/* Wick */}
-      <div className="w-1 h-2 bg-gray-800" />
-
-      {/* Body */}
-      <div className="w-8 h-40 bg-gold-500 rounded-sm shadow-xl relative overflow-hidden border-2 border-gold-600">
-        <div className="absolute inset-0 bg-gradient-to-r from-black/10 to-transparent pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/30 to-transparent pointer-events-none" />
-      </div>
-
-      <div className="mt-2 text-xs font-bold text-gold-200 uppercase tracking-wider">Shamash</div>
+      <div className="w-0.5 h-2 bg-ink" />
+      <div
+        className="w-8 h-36 md:h-44 rounded-t-[2px] bg-flame-middle"
+        style={{ boxShadow: '0 8px 14px -4px rgba(5, 8, 30, 0.6)' }}
+      />
     </motion.div>
   );
 };
